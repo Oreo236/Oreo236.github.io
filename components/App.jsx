@@ -11,8 +11,17 @@ function App() {
     const openVideoModal = embed => { setCurrentVideo(embed); setModalOpen(true); };
     const closeVideoModal = ()   => { setModalOpen(false);    setCurrentVideo(""); };
 
+    React.useEffect(() => { if (window.hideLoader) window.hideLoader(); }, []);
+
+    React.useEffect(() => {
+        const onKey = e => { if (e.key === 'Escape') closeVideoModal(); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+
     return (
         <div>
+            <Nav />
             <Header />
             <About skills={skillsData} />
             <Projects
@@ -25,8 +34,10 @@ function App() {
             <Contact />
             <Footer />
             <VideoModal isOpen={modalOpen} videoEmbed={currentVideo} onClose={closeVideoModal} />
+            <SparkleTrail />
+            <PetCursor />
         </div>
     );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
