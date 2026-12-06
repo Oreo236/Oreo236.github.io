@@ -24,6 +24,7 @@ function App() {
             <Nav />
             <Header />
             <About skills={skillsData} />
+            <Resume />
             <Projects
                 projects={projectsData}
                 activeTab={activeTab}    setActiveTab={setActiveTab}

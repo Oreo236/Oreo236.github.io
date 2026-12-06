@@ -23,6 +23,7 @@ index.html              Entry point: loads fonts, React, Babel, then every scrip
 styles.css              All styling, colour variables and animations
 assets/ore-hero.png     Painted hero (Ore + bunny, one image; the bunny is clipped out in code)
 assets/ore-walk-sheet.png  4-frame walk cycle used by the loading screen
+assets/Oreoluwa_Adeniyi_Resume.pdf  Downloadable resume
 assets/bunny.png        Bunny sprite used by the loading screen
 assets/cursors/         Awake + sleeping art for the animated bunny / Joa cursors
 design-source/          Original exported art pages (git-ignored, kept as sources)
@@ -32,6 +33,7 @@ components/
   Nav.jsx               Sticky navigation
   Header.jsx            Hero section
   About.jsx             About, pillars and skills
+  Resume.jsx            Expandable resume timeline + PDF download
   Projects.jsx          Search, tag filters, category tabs, grid
   ProjectCard.jsx       A single project card (tilt effect, video trigger)
   VideoModal.jsx        Loom demo popup (Esc closes it)
@@ -66,6 +68,8 @@ Script order in `index.html` matters: data first, then hooks, then components, t
 ```
 
 Tags and category tabs update automatically.
+
+**Update your resume**: edit `resumeData` in [data/data.js](data/data.js) (the timeline) and replace `assets/Oreoluwa_Adeniyi_Resume.pdf` (the download button).
 
 **Change colours**: edit the variables at the top of `styles.css`.
 **Change the typing lines**: edit the array in `components/Header.jsx`.

@@ -13,7 +13,7 @@ function About({ skills }) {
                 <div className="about-content">
                     <Reveal className="about-story">
                         <p>Hello! I'm a developer who loves turning complex problems into simple, beautiful experiences. I care just as much about how something <em>feels</em> as how it works.</p>
-                        <p>When I'm not coding you'll find me baking, reading a book, exploring new technologies or tutoring. Soft aesthetic, serious engineering. Both can be true.</p>
+                        <p>When I'm not coding you will find me baking, reading a book, exploring new technologies or tutoring. Soft aesthetic, serious engineering. Both can be true.</p>
                     </Reveal>
 
                     <div className="pillars">

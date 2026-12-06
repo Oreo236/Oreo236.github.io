@@ -22,11 +22,12 @@ function Header() {
                         Software engineer in the making who <span className="typed">{typed}</span><span className="caret" />
                     </p>
                     <p className="hero-sub">
-                        I build things that are as thoughtful as they are pretty. Pull up a chair, there are snacks (and a bunny).
+                        Computer Science senior at Cornell. I build things that are as thoughtful as they are pretty. Pull up a chair, there are snacks (and a bunny).
                     </p>
 
                     <div className="hero-cta">
                         <a href="#projects" className="btn">See my work <i className="fas fa-arrow-down"></i></a>
+                        <a href="#resume" className="btn btn-outline">Resume</a>
                         <a href="#contact" className="btn btn-outline">Say hello</a>
                     </div>
 
