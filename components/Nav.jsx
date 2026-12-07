@@ -1,9 +1,9 @@
 function Nav() {
     const links = [
         { id: 'home',     label: 'Home' },
-        { id: 'about',    label: 'About' },
-        { id: 'resume',   label: 'Resume' },
         { id: 'projects', label: 'Projects' },
+        { id: 'resume',   label: 'Resume' },
+        { id: 'about',    label: 'About' },
         { id: 'contact',  label: 'Contact' },
     ];
     const active = useActiveSection(links.map(l => l.id));

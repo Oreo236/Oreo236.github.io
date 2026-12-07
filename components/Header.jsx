@@ -1,11 +1,4 @@
 function Header() {
-    const typed = useTyping([
-        'builds apps with React',
-        'bakes way too many treats',
-        'explains things kindly (tutor mode)',
-        'never skips the frills',
-    ]);
-
     return (
         <header id="home" className="hero">
             <div className="hero-bg" aria-hidden="true">
@@ -19,10 +12,10 @@ function Header() {
                     <p className="hero-script">hello, I'm</p>
                     <h1>Oreoluwa <em>Adeniyi</em></h1>
                     <p className="hero-role">
-                        Software engineer in the making who <span className="typed">{typed}</span><span className="caret" />
+                        A Cornell CS senior graduating in May 2027.
                     </p>
                     <p className="hero-sub">
-                        Computer Science senior at Cornell. I build things that are as thoughtful as they are pretty. Pull up a chair, there are snacks (and a bunny).
+                        I built deployment automation at FICO, and I build web apps that solve problems I run into myself.
                     </p>
 
                     <div className="hero-cta">
@@ -41,7 +34,6 @@ function Header() {
                 <div className="hero-art">
                     <div className="arch" />
                     <ChibiOre />
-                    <div className="bubble">psst… go on, pet the bunny ♡</div>
                 </div>
             </div>
 

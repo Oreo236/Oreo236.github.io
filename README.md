@@ -1,7 +1,7 @@
 # Oreoluwa Adeniyi · Portfolio ♡
 
 A soft, chibi-inspired portfolio built with React (loaded from a CDN, no build step).
-It features an animated hero, a sparkle cursor trail, scroll-reveal sections, searchable and filterable
+It features an animated hero, a sparkle cursor trail, scroll-reveal sections, featured
 project cards with Loom video demos, and animated bunny / tabby-cat mouse cursors that nap when you stop.
 
 ## Quick start
@@ -21,7 +21,8 @@ Then open the printed URL. See [RUNNING.md](RUNNING.md) for the full steps and t
 ```
 index.html              Entry point: loads fonts, React, Babel, then every script in order
 styles.css              All styling, colour variables and animations
-assets/ore-hero.png     Painted hero (Ore + bunny, one image; the bunny is clipped out in code)
+assets/ore-hero.png     Painted hero (Ore)
+assets/ore-hero-bunny.png  Bunny layer drawn over the hero so it can hop
 assets/ore-walk-sheet.png  4-frame walk cycle used by the loading screen
 assets/Oreoluwa_Adeniyi_Resume.pdf  Downloadable resume
 assets/bunny.png        Bunny sprite used by the loading screen
@@ -29,17 +30,17 @@ assets/cursors/         Awake + sleeping art for the animated bunny / Joa cursor
 design-source/          Original exported art pages (git-ignored, kept as sources)
 data/data.js            Projects, skills and tags: edit this to update content
 components/
-  hooks.jsx             Reveal-on-scroll, typing effect, active-section helpers
+  hooks.jsx             Reveal-on-scroll and active-section helpers
   Nav.jsx               Sticky navigation
   Header.jsx            Hero section
   About.jsx             About, pillars and skills
   Resume.jsx            Expandable resume timeline + PDF download
-  Projects.jsx          Search, tag filters, category tabs, grid
+  Projects.jsx          Three featured cards, then "More projects" with category tabs
   ProjectCard.jsx       A single project card (tilt effect, video trigger)
   VideoModal.jsx        Loom demo popup (Esc closes it)
   Contact.jsx           Contact section
   Footer.jsx            Footer
-  ChibiOre.jsx          Painted hero: idle float, blink, pearl barrette, hoppable bunny
+  ChibiOre.jsx          Painted hero: idle float, blink, hoppable bunny, click-to-talk
   PetCursor.jsx         Animated cursor: bunny, Joa over clickables, sleeps after 5s
   SparkleTrail.jsx      Cursor sparkle trail
   App.jsx               Wires everything together
@@ -67,12 +68,12 @@ Script order in `index.html` matters: data first, then hooks, then components, t
 }
 ```
 
-Tags and category tabs update automatically.
+Category tabs update automatically. To feature a project, give it `featured` (its position), `summary`, `owned` and `coverImage`.
 
 **Update your resume**: edit `resumeData` in [data/data.js](data/data.js) (the timeline) and replace `assets/Oreoluwa_Adeniyi_Resume.pdf` (the download button).
 
 **Change colours**: edit the variables at the top of `styles.css`.
-**Change the typing lines**: edit the array in `components/Header.jsx`.
+**Change the intro text**: edit `components/Header.jsx`.
 **Change the cursor size**: edit `SIZE` in `components/PetCursor.jsx`.
 
 ## Deploying

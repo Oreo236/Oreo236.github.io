@@ -5,8 +5,10 @@ const projectsData = [
         description: "A discovery engine for things to do around Cornell and Ithaca. Search \"cheap dinner in Collegetown\" or \"quiet study spot\" and it blends lexical search with SVD-based semantic reranking, filters by category, time, area and vibe, and shows which latent dimensions matched. An LLM writes a short recommendation grounded in the retrieved results, so you can browse while it loads. Built for Cornell CS/INFO 4300 by a team of 3 with a Flask + SQLite backend and a React + TypeScript frontend. I built the LLM layer and part of the React UI.",
         emoji: "🐻",
         cover: "#ffffff",
-        coverImage: "assets/projects/sidequest-logo.jpg",
-        coverContain: true,
+        coverImage: "assets/projects/sidequest.jpg",
+        featured: 3,
+        summary: "Search for things to do around Cornell and Ithaca and get ranked results with a grounded recommendation.",
+        owned: "I built the LLM layer and part of the React UI, on a team of 3.",
         demoLink: "https://sidequest.4300showcase.infosci.cornell.edu",
         team: "I built the LLM layer + part of the UI · team of 3",
         githubLink: "https://github.com/geonna51/SideQuest",
@@ -43,6 +45,10 @@ const projectsData = [
         description: "Hum a melody, get a live, ever-evolving song. Pulse transcribes your humming to MIDI, seeds MusicGen with it, then hands off to Google's Lyria for real-time generation. A Gemini-powered steering agent turns prompts like \"add jazz piano\" or \"make it more chill\" into live music changes, all wrapped in a glassy Three.js visualizer. Running the models in parallel cut perceived latency from 15+ seconds to under 5.",
         emoji: "🎶",
         cover: "linear-gradient(135deg,#d9c8ff,#ffb8d9)",
+        coverImage: "assets/projects/pulse.jpg",
+        featured: 2,
+        summary: "Hum a melody and get a live song you can steer with plain-English prompts.",
+        owned: "I built the Gemini steering agent and part of the visuals, on a team of 3.",
         award: "People's Choice · Cornell Big Red Hacks 2025",
         team: "I built the Gemini steering agent + part of the visuals · team of 3",
         demoLink: "https://pulse.qtzx.dev",
@@ -58,7 +64,11 @@ const projectsData = [
         description: "An installable PWA that sends real lock-screen reminders for your daily schedule and follows up if a task isn't marked done. A Jobs tab tracks new-grad SWE postings and your application status. Runs with no server: GitHub Pages, GitHub Actions on a cron, and a Cloudflare Worker.",
         emoji: "⏰",
         cover: "linear-gradient(135deg,#ffe3b8,#ffb8c8)",
-        demoLink: "https://oreo236.github.io/accountability/",
+        coverImage: "assets/projects/deadline.jpg",
+        featured: 1,
+        summary: "An installable web app that sends lock-screen reminders and follows up until a task is done.",
+        owned: "I built it end to end: the PWA, Web Push, a Cloudflare Worker API and scheduled GitHub Actions.",
+        demoLink: "#",
         githubLink: "https://github.com/Oreo236/accountability",
         isPublic: true,
         loomEmbed: "",
@@ -102,7 +112,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/a5ca85b3a58d453d8e9e6f33d9d9dd02?sid=b0f4adbd-c1b4-44c7-b200-6474377d954d" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "CSS", "Game", "Food"]
+        tags: ["React", "Node.js", "JavaScript", "CSS", "Game", "Food"]
     },
     {
         id: 2,
@@ -115,7 +125,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/4d926c698610442a8686bb8daa8556d8?sid=d3b055ec-727b-4f64-8786-a614356182a4" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "CSS", "Food"]
+        tags: ["React", "Node.js", "JavaScript", "CSS", "Food"]
     },
     {
         id: 3,
@@ -128,7 +138,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/99b25aa4dd01494baac506f387a0bbf5?sid=3594804c-491f-4ab5-9bae-2bccafeb1308" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "CSS", "Dogs", "Animals", "API"]
+        tags: ["React", "Node.js", "JavaScript", "CSS", "Dogs", "Animals", "API"]
     },
     {
         id: 4,
@@ -141,7 +151,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/ba3a2b27ee794eb39b18dc84e0d483a9?sid=b4f91ee8-a0af-4703-8ed6-e592a0e9401b" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "CSS", "Foods", "API"]
+        tags: ["React", "Node.js", "JavaScript", "CSS", "Food", "API"]
     },
     {
         id: 5,
@@ -154,7 +164,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/6b9f45110b9b4b098707bd4620a82581?sid=113225f9-4346-4d6f-8c91-31e1387172d0" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "CSS", "Supabase", "API"]
+        tags: ["React", "Node.js", "JavaScript", "CSS", "Supabase", "API"]
     },
     {
         id: 6,
@@ -167,7 +177,7 @@ const projectsData = [
         isPublic: false,
         loomEmbed: '<div style="position: relative; padding-bottom: 62.5%; height: 0;"><iframe src="https://www.loom.com/embed/14de02bf1e40448893fc76dd744d55ca?sid=9d4d5b2d-6ba3-4ccb-bfd1-c33db340a0ba" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>',
         category: "frontend",
-        tags: ["React", "Node.js", "Javascript", "Tailwind CSS", "Healthcare", "Non-Profit"]
+        tags: ["React", "Node.js", "JavaScript", "Tailwind CSS", "Healthcare", "Non-Profit"]
     },
 ];
 
@@ -175,9 +185,6 @@ const skillsData = [
     "Python", "JavaScript", "React", "Node.js", "HTML/CSS", "Git",
     "SQL", "Java", "Swift", "Docker", "OCaml", "Supabase", "TypeScript", "C", "AWS", "Kubernetes"
 ];
-
-// Derived from projectsData — add new tags to projects above and this updates automatically
-const allTags = [...new Set(projectsData.flatMap(p => p.tags))];
 
 // ── Resume ──────────────────────────────────────────────────────────────
 // Source of truth for the Resume section. The downloadable PDF lives at
@@ -196,15 +203,6 @@ const resumeData = {
     // type: "work" | "leadership"   (newest first)
     experience: [
         {
-            id: "codepath", type: "work", emoji: "🎓",
-            org: "CodePath", role: "Tech Fellow", place: "Remote", date: "May 2026 – Present",
-            bullets: [
-                "Supported students in Intermediate Web Development (WEB102), Intro to Cybersecurity (CYB101), and Applications of AI Engineering (AI201) through debugging, technical explanations, and feedback on hands-on assignments and labs.",
-                "Completed and evaluated course labs to stay current on React, API integrations, cybersecurity fundamentals, and AI engineering workflow.",
-            ],
-            tags: ["React", "APIs", "Cybersecurity", "AI Engineering", "Teaching"],
-        },
-        {
             id: "fico", type: "work", emoji: "🛠️",
             org: "FICO", role: "Software Engineer Intern", place: "Remote", date: "May 2026 – Aug 2026",
             bullets: [
@@ -213,6 +211,15 @@ const resumeData = {
                 "Implemented fallback logic for PR, commit, and tag metadata plus a file-backed cache for repository resolution, improving notification reliability and avoiding redundant API calls.",
             ],
             tags: ["Python", "Argo CD", "AWS IAM", "Kubernetes RBAC", "GitHub API"],
+        },
+        {
+            id: "codepath", type: "work", emoji: "🎓",
+            org: "CodePath", role: "Tech Fellow", place: "Remote", date: "May 2026 – Present",
+            bullets: [
+                "Supported students in Intermediate Web Development (WEB102), Intro to Cybersecurity (CYB101), and Applications of AI Engineering (AI201) through debugging, technical explanations, and feedback on hands-on assignments and labs.",
+                "Completed and evaluated course labs to stay current on React, API integrations, cybersecurity fundamentals, and AI engineering workflow.",
+            ],
+            tags: ["React", "APIs", "Cybersecurity", "AI Engineering", "Teaching"],
         },
         {
             id: "hcz", type: "work", emoji: "🔐",

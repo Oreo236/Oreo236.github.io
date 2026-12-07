@@ -1,4 +1,4 @@
-// Shared helpers: scroll reveal, typing effect, active-section tracking.
+// Shared helpers: scroll reveal, active-section tracking.
 
 function Reveal({ children, delay = 0, as: Tag = 'div', className = '', ...rest }) {
     const ref = React.useRef(null);
@@ -20,30 +20,6 @@ function Reveal({ children, delay = 0, as: Tag = 'div', className = '', ...rest 
             {children}
         </Tag>
     );
-}
-
-function useTyping(phrases, { type = 70, erase = 35, hold = 1600 } = {}) {
-    const [text, setText] = React.useState('');
-    React.useEffect(() => {
-        let i = 0, j = 0, erasing = false, t;
-        const tick = () => {
-            const word = phrases[i];
-            if (!erasing) {
-                j++;
-                setText(word.slice(0, j));
-                if (j === word.length) { erasing = true; t = setTimeout(tick, hold); return; }
-                t = setTimeout(tick, type);
-            } else {
-                j--;
-                setText(word.slice(0, j));
-                if (j === 0) { erasing = false; i = (i + 1) % phrases.length; t = setTimeout(tick, 400); return; }
-                t = setTimeout(tick, erase);
-            }
-        };
-        t = setTimeout(tick, 600);
-        return () => clearTimeout(t);
-    }, []);
-    return text;
 }
 
 function useActiveSection(ids) {

@@ -98,12 +98,14 @@ button { font-family: inherit; cursor: pointer; }
 .ore-stage { position: relative; width: min(100%, 400px); isolation: isolate; }
 .ore-pose { position: relative; animation: oreidle 4.8s ease-in-out infinite; transform-origin: 50% 86%; filter: drop-shadow(0 14px 14px rgba(122, 31, 51, .2)); }
 .ore-stage.paused .ore-pose, .ore-stage.paused .ore-blink { animation-play-state: paused; }
-.ore-base { width: 100%; height: auto; display: block; clip-path: url(#ore-only); }
+.ore-base { width: 100%; height: auto; display: block; }
 .ore-bunny { position: absolute; inset: 0; pointer-events: none; }
-.ore-bunny img { width: 100%; height: auto; display: block; clip-path: url(#bunny-only); }
+.ore-bunny img { width: 100%; height: auto; display: block; }
 .ore-overlay, .ore-blink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ore-blink { opacity: 0; animation: oreblink 7.4s linear infinite; }
-.ore-pet { position: absolute; right: 9%; bottom: 4%; width: 30%; height: 22%; background: transparent; border: 0; border-radius: 40%; }
+.ore-talk { position: absolute; left: 30%; top: 16%; width: 42%; height: 23%; background: transparent; border: 0; border-radius: 40%; }
+.ore-talk:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 4px; }
+.ore-pet { position: absolute; left: 61%; top: 74%; width: 30%; height: 23%; background: transparent; border: 0; border-radius: 40%; }
 .ore-pet:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 4px; }
 .ore-heart { position: absolute; right: 22%; bottom: 19%; color: #c2446d; font-size: 1.45rem; pointer-events: none; animation: oreheart .9s ease-out both; }
 .ore-pause { position: absolute; left: 0; bottom: -2.2rem; background: rgba(255,255,255,.85); border: 1px solid var(--rose); color: var(--burgundy); border-radius: 999px; padding: .2rem .8rem; font-size: .75rem; font-weight: 700; }
@@ -217,6 +219,9 @@ section { padding: 5rem 0; position: relative; }
 .project-links { display: flex; gap: .6rem; flex-wrap: wrap; }
 .project-links .btn { padding: .5rem 1.1rem; font-size: .85rem; }
 .loom-badge { margin-top: .9rem; font-size: .76rem; color: var(--ribbon); font-weight: 700; }
+.project-owned { font-size: .88rem; font-weight: 700; margin-bottom: 1rem; }
+.more-toggle { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.5rem; }
+.more-projects { margin-top: 2rem; }
 .no-projects { grid-column: 1 / -1; text-align: center; padding: 3rem 0; }
 
 /* ── Resume ── */
@@ -334,12 +339,19 @@ html.pet-cursor, html.pet-cursor *:not(input):not(textarea) { cursor: none !impo
     .hero-grid { grid-template-columns: 1fr; text-align: center; }
     .hero-sub { margin-inline: auto; }
     .hero-cta, .hero .social-links { justify-content: center; }
-    .hero-art { order: -1; max-width: 360px; margin: 0 auto; }
-    .bubble { right: 4%; }
+    /* text first, so the name is visible without scrolling */
+    .hero-art { width: 100%; max-width: 300px; margin: .5rem auto 0; }
+    .bubble { top: auto; bottom: -3rem; right: 0; border-radius: 18px 4px 18px 18px; max-width: 170px; line-height: 1.35; }
     .nav-links a { padding: .3rem .6rem; font-size: .82rem; }
 }
 @media (max-width: 480px) {
+    .nav { flex-wrap: wrap; justify-content: center; column-gap: .5rem; padding-inline: 10px; }
+    .nav-brand { white-space: nowrap; font-size: 1.6rem; }
+    .nav-links { gap: 0; }
+    .nav-links a { padding: .3rem .45rem; font-size: .8rem; }
+    .nav-links a[href="#home"] { display: none; }   /* the logo already links home */
     .projects-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

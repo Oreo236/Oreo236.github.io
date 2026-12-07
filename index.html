@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oreoluwa Adeniyi · Software Engineer</title>
-    <meta name="description" content="Portfolio of Oreoluwa Adeniyi: an aspiring software engineer building thoughtful, pretty and functional web apps with React.">
+    <meta name="description" content="Oreoluwa Adeniyi, Cornell CS senior graduating May 2027. Deployment automation at FICO and web apps that solve real problems.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <meta name="theme-color" content="#fff3f6">
     <meta property="og:title" content="Oreoluwa Adeniyi · Software Engineer">
     <meta property="og:description" content="Thoughtful, pretty and functional web apps. Come say hi (and meet my bunny and Joa).">
@@ -44,12 +45,22 @@
     </div>
     <script>
         // Loading screen: Ore walks across (4-frame sprite sheet) with her bunny hopping behind.
-        // It stays for at least 3s, then fades out once the app has mounted.
+        // Shown once per browser session for about 1s; click or press a key to skip.
         window.__loaderStart = Date.now();
+        (function () {
+            var el = document.getElementById('loader');
+            try {
+                if (sessionStorage.getItem('seenLoader')) { el.remove(); return; }
+                sessionStorage.setItem('seenLoader', '1');
+            } catch (e) { /* storage blocked: just show the loader */ }
+            function skip() { el.classList.add('done'); }
+            el.addEventListener('click', skip);
+            addEventListener('keydown', skip, { once: true });
+        })();
         window.hideLoader = function () {
             var el = document.getElementById('loader');
             if (!el) return;
-            var wait = Math.max(0, 3000 - (Date.now() - window.__loaderStart));
+            var wait = Math.max(0, 1000 - (Date.now() - window.__loaderStart));
             setTimeout(function () { el.classList.add('done'); setTimeout(function () { el.remove(); }, 800); }, wait);
         };
         // Safety net: never trap the visitor behind the loader if something fails to load.
@@ -57,6 +68,7 @@
 
         (function () {
             var canvas = document.getElementById('ld-canvas');
+            if (!canvas) return;
             var ctx = canvas.getContext('2d');
             var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -82,8 +94,8 @@
                 return c;
             }
 
-            Promise.all([load('assets/ore-walk-sheet.png'), load('assets/bunny.png')]).then(function (res) {
-                var poses = [[232,10,355,480],[1000,10,355,480],[232,522,355,480],[1000,522,355,480]]
+            Promise.all([load('assets/ore-walk-sheet.png?v=2'), load('assets/bunny.png')]).then(function (res) {
+                var poses = [[220,5,369,490],[988,5,369,490],[220,517,369,490],[988,517,369,490]]
                     .map(function (r) { return cut(res[0], r); });
                 var bunny = res[1];
                 var duration = 3800, elapsed = 0, prev;
@@ -93,7 +105,7 @@
                     var stride = reduced ? 1 : Math.floor(elapsed / 130) % poses.length;
                     var hop = reduced ? 0 : Math.sin(Math.PI * (elapsed % 520) / 520) * 19;
                     ctx.clearRect(0, 0, 600, 226);
-                    ctx.drawImage(poses[stride], x, 15, 146, 198);
+                    ctx.drawImage(poses[stride], x, 15, 149, 198);
                     ctx.save();
                     ctx.translate(x + 14, 0);
                     ctx.scale(-1, 1);

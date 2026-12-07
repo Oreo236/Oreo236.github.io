@@ -35,8 +35,9 @@ function ProjectCard({ project, openVideoModal }) {
             </div>
 
             <div className="project-content">
-                <h3 className="project-title">{project.title}{project.team && <span className="team-note"> · {typeof project.team === 'string' ? project.team : 'team project'}</span>}</h3>
-                <p className="project-description">{project.description}</p>
+                <h3 className="project-title">{project.title}{!project.featured && project.team && <span className="team-note"> · {typeof project.team === 'string' ? project.team : 'team project'}</span>}</h3>
+                <p className="project-description">{project.summary || project.description}</p>
+                {project.owned && <p className="project-owned">{project.owned}</p>}
 
                 <div className="project-tags">
                     {project.tags.map((tag, i) => (
